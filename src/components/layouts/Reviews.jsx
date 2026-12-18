@@ -9,6 +9,7 @@ import r4 from "../../assets/r4.png";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import Reveal from "../common/Reveal";
 
 const Reviews = () => {
   return (
@@ -16,11 +17,15 @@ const Reviews = () => {
       <Container className="w-full px-4 xl:max-w-[1140px] mx-auto">
         {/* Title */}
         <div className="text-center mx-auto max-w-2xl">
-          <h3 className="text-2xl text-white font-semibold">Client's Review</h3>
-          <p className="text-[#90A1B9] text-sm pt-6">
-            Obviously I'm a Web Designer. Web Developer with over 7 years of
-            experience. Experienced with all stages of the development.
-          </p>
+          <Reveal>
+            <h3 className="text-2xl text-white font-semibold">Client's Review</h3>
+          </Reveal>
+          <Reveal delay={80}>
+            <p className="text-[#90A1B9] text-sm pt-6">
+              Obviously I'm a Web Designer. Web Developer with over 7 years of
+              experience. Experienced with all stages of the development.
+            </p>
+          </Reveal>
         </div>
 
         {/* Swiper */}
@@ -36,6 +41,7 @@ const Reviews = () => {
           >
             {/* Slide 4 */}
             <SwiperSlide>
+              <Reveal>
               <div className="px-2">
                 <div className="bg-[#0F172B] p-4 rounded-md">
                   <Images imgSrc={review} />
@@ -63,9 +69,11 @@ const Reviews = () => {
                   <p className="text-[#90A1B9] text-sm">CEO</p>
                 </div>
               </div>
+              </Reveal>
             </SwiperSlide>
             {/* Slide 1 */}
             <SwiperSlide>
+              <Reveal>
               <div className="px-2">
                 <div className="bg-[#0F172B] p-4 rounded-md">
                   <Images imgSrc={review} />
@@ -93,10 +101,12 @@ const Reviews = () => {
                   <p className="text-[#90A1B9] text-sm">CEO</p>
                 </div>
               </div>
+              </Reveal>
             </SwiperSlide>
 
             {/* Slide 2 */}
             <SwiperSlide>
+              <Reveal>
               <div className="px-2">
                 <div className="bg-[#0F172B] p-4 rounded-md">
                   <Images imgSrc={review} />
@@ -124,10 +134,12 @@ const Reviews = () => {
                   <p className="text-[#90A1B9] text-sm">CEO</p>
                 </div>
               </div>
+              </Reveal>
             </SwiperSlide>
 
             {/* Slide 3 */}
             <SwiperSlide>
+              <Reveal>
               <div className="px-2">
                 <div className="bg-[#0F172B] p-4 rounded-md">
                   <Images imgSrc={review} />
@@ -156,6 +168,7 @@ const Reviews = () => {
                   <p className="text-[#90A1B9] text-sm">CEO</p>
                 </div>
               </div>
+              </Reveal>
             </SwiperSlide>
           </Swiper>
         </div>

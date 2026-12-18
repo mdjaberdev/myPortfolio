@@ -7,6 +7,7 @@ import { FiAward, FiCheckCircle, FiMove } from "react-icons/fi";
 import Container from "../common/Container";
 import Images from "../common/Images";
 import Button from "../common/Button";
+import Reveal from "../common/Reveal";
 
 const barcodeBars = [
   2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 1, 2, 3, 1, 2, 4, 1, 3, 1, 2,
@@ -197,12 +198,13 @@ const Aboutme = () => {
               <div className="absolute top-24 left-1/2 -translate-x-1/2 h-[560px] w-[360px] rounded-full bg-gradient-to-b from-[#FE9A00]/25 via-[#FE9A00]/8 to-transparent blur-[90px] pointer-events-none"></div>
               <div className="absolute bottom-10 left-1/2 -translate-x-1/2 h-20 w-56 rounded-full bg-slate-900/10 blur-2xl pointer-events-none dark:bg-black/40"></div>
 
-              <div
-                className={`id-hang relative flex flex-col items-center ${
-                  isBusy ? "[animation-play-state:paused]" : ""
-                }`}
-              >
-                {/* Lanyard strap */}
+              <Reveal className="relative flex flex-col items-center">
+                <div
+                  className={`id-hang relative flex flex-col items-center ${
+                    isBusy ? "[animation-play-state:paused]" : ""
+                  }`}
+                >
+                  {/* Lanyard strap */}
                 <div className="relative w-[200px] h-[140px]">
                   <svg
                     className="w-full h-full overflow-visible"
@@ -531,87 +533,102 @@ const Aboutme = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Reveal>
 
               {/* Drag hint */}
-              <p
-                aria-hidden={interacted}
-                className={`pointer-events-none mt-7 flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 shadow-sm backdrop-blur-sm transition-all duration-500 dark:border-slate-700/70 dark:bg-slate-800/60 dark:text-slate-400 ${
-                  interacted ? "translate-y-1 opacity-0" : "opacity-100"
-                }`}
-              >
-                <FiMove className="h-3.5 w-3.5 text-[#FE9A00]" />
-                Drag card to pull the lanyard
-              </p>
+              <Reveal delay={140}>
+                <p
+                  aria-hidden={interacted}
+                  className={`pointer-events-none mt-7 flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 shadow-sm backdrop-blur-sm transition-all duration-500 dark:border-slate-700/70 dark:bg-slate-800/60 dark:text-slate-400 ${
+                    interacted ? "translate-y-1 opacity-0" : "opacity-100"
+                  }`}
+                >
+                  <FiMove className="h-3.5 w-3.5 text-[#FE9A00]" />
+                  Drag card to pull the lanyard
+                </p>
+              </Reveal>
             </div>
 
             <div className="right lg:w-[53%] text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 text-[#FE9A00] text-sm font-bold tracking-wider uppercase mb-2">
-                <span className="h-[2px] w-6 rounded-full bg-[#FE9A00]" />
-                About Me
-              </span>
-
-              <h3 className="font-extrabold font-Poppins text-[36px] lg:text-[46px] text-slate-900 dark:text-white leading-tight tracking-tight">
-                Md Jaber Hossain
-              </h3>
-
-              <p className="text-slate-600 dark:text-slate-400 font-semibold text-[15px] lg:text-[17px] mt-2.5 flex items-center justify-center lg:justify-start gap-2 tracking-wide">
-                Frontend Developer (React.js & Next.js)
-              </p>
-
-              <p className="text-slate-600 dark:text-[#b0c1d8] text-[15px] lg:text-[16px] py-6 leading-relaxed max-w-[620px] mx-auto lg:mx-0">
-                I specialize in building rich, interactive web applications
-                using{" "}
-                <span className="text-slate-900 dark:text-white font-medium hover:text-[#FE9A00] transition-colors duration-200">
-                  React.js
-                </span>{" "}
-                and{" "}
-                <span className="text-slate-900 dark:text-white font-medium hover:text-[#FE9A00] transition-colors duration-200">
-                  Next.js
+              <Reveal>
+                <span className="inline-flex items-center gap-2 text-[#FE9A00] text-sm font-bold tracking-wider uppercase mb-2">
+                  <span className="h-[2px] w-6 rounded-full bg-[#FE9A00]" />
+                  About Me
                 </span>
-                . With over a year of experience, I focus on transforming
-                complex design concepts into clean, semantic, and highly
-                optimized code, ensuring an exceptional User Experience (UX).
-              </p>
+              </Reveal>
 
-              <div className="grid grid-cols-2 gap-4 max-w-[450px] mx-auto lg:mx-0 mb-8 text-left">
-                <div className="group flex items-center gap-3.5 p-4 bg-slate-100 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-800/80 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FE9A00]/30 hover:shadow-[0_10px_25px_-15px_rgba(254,154,0,0.4)] dark:hover:border-[#FE9A00]/30">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FE9A00]/10 text-[#FE9A00] text-xl transition-colors duration-300 group-hover:bg-[#FE9A00] group-hover:text-white">
-                    <FiAward />
+              <Reveal delay={80}>
+                <h3 className="font-extrabold font-Poppins text-[36px] lg:text-[46px] text-slate-900 dark:text-white leading-tight tracking-tight">
+                  Md Jaber Hossain
+                </h3>
+              </Reveal>
+
+              <Reveal delay={140}>
+                <p className="text-slate-600 dark:text-slate-400 font-semibold text-[15px] lg:text-[17px] mt-2.5 flex items-center justify-center lg:justify-start gap-2 tracking-wide">
+                  Frontend Developer (React.js & Next.js)
+                </p>
+              </Reveal>
+
+              <Reveal delay={200}>
+                <p className="text-slate-600 dark:text-[#b0c1d8] text-[15px] lg:text-[16px] py-6 leading-relaxed max-w-[620px] mx-auto lg:mx-0">
+                  I specialize in building rich, interactive web applications
+                  using{" "}
+                  <span className="text-slate-900 dark:text-white font-medium hover:text-[#FE9A00] transition-colors duration-200">
+                    React.js
+                  </span>{" "}
+                  and{" "}
+                  <span className="text-slate-900 dark:text-white font-medium hover:text-[#FE9A00] transition-colors duration-200">
+                    Next.js
+                  </span>
+                  . With over a year of experience, I focus on transforming
+                  complex design concepts into clean, semantic, and highly
+                  optimized code, ensuring an exceptional User Experience (UX).
+                </p>
+              </Reveal>
+
+              <Reveal delay={260}>
+                <div className="grid grid-cols-2 gap-4 max-w-[450px] mx-auto lg:mx-0 mb-8 text-left">
+                  <div className="group flex items-center gap-3.5 p-4 bg-slate-100 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-800/80 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FE9A00]/30 hover:shadow-[0_10px_25px_-15px_rgba(254,154,0,0.4)] dark:hover:border-[#FE9A00]/30">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FE9A00]/10 text-[#FE9A00] text-xl transition-colors duration-300 group-hover:bg-[#FE9A00] group-hover:text-white">
+                      <FiAward />
+                    </div>
+                    <div>
+                      <span className="text-slate-900 dark:text-white font-bold text-lg block leading-tight">
+                        1+ Year
+                      </span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        Experience
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-slate-900 dark:text-white font-bold text-lg block leading-tight">
-                      1+ Year
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Experience
-                    </span>
+
+                  <div className="group flex items-center gap-3.5 p-4 bg-slate-100 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-800/80 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FE9A00]/30 hover:shadow-[0_10px_25px_-15px_rgba(254,154,0,0.4)] dark:hover:border-[#FE9A00]/30">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FE9A00]/10 text-[#FE9A00] text-xl transition-colors duration-300 group-hover:bg-[#FE9A00] group-hover:text-white">
+                      <FiCheckCircle />
+                    </div>
+                    <div>
+                      <span className="text-slate-900 dark:text-white font-bold text-lg block leading-tight">
+                        15+
+                      </span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        Projects Done
+                      </span>
+                    </div>
                   </div>
                 </div>
-
-                <div className="group flex items-center gap-3.5 p-4 bg-slate-100 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-800/80 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FE9A00]/30 hover:shadow-[0_10px_25px_-15px_rgba(254,154,0,0.4)] dark:hover:border-[#FE9A00]/30">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FE9A00]/10 text-[#FE9A00] text-xl transition-colors duration-300 group-hover:bg-[#FE9A00] group-hover:text-white">
-                    <FiCheckCircle />
-                  </div>
-                  <div>
-                    <span className="text-slate-900 dark:text-white font-bold text-lg block leading-tight">
-                      15+
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Projects Done
-                    </span>
-                  </div>
+              </Reveal>
+              <Reveal delay={320}>
+                <div className="flex justify-center lg:justify-start">
+                  <a
+                    href="/resumeJaber.pdf"
+                    download="resumeJaber.pdf"
+                    className="inline-block"
+                  >
+                    <Button btnText={"Download Resume"} />
+                  </a>
                 </div>
-              </div>
-              <div className="flex justify-center lg:justify-start">
-                <a
-                  href="/resumeJaber.pdf"
-                  download="resumeJaber.pdf"
-                  className="inline-block"
-                >
-                  <Button btnText={"Download Resume"} />
-                </a>
-              </div>
+              </Reveal>
             </div>
           </div>
         </Container>

@@ -15,6 +15,7 @@ import {
   SiNextdotjs,
   SiTypescript,
 } from "react-icons/si";
+import Reveal from "../common/Reveal";
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState("All");
@@ -133,82 +134,76 @@ const Skills = () => {
       <Container className="mx-auto w-full max-w-[1200px] px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-6xl font-black py-4 text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-slate-300 dark:to-slate-600 tracking-tighter mb-4">
-              My Tech Stack.
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-lg font-light leading-relaxed">
-              The frameworks, languages, and tools I use to craft seamless
-              digital experiences.
-            </p>
+            <Reveal>
+              <h2 className="text-4xl md:text-6xl font-black py-4 text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-slate-300 dark:to-slate-600 tracking-tighter mb-4">
+                My Tech Stack.
+              </h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <p className="text-slate-600 dark:text-slate-400 text-lg font-light leading-relaxed">
+                The frameworks, languages, and tools I use to craft seamless
+                digital experiences.
+              </p>
+            </Reveal>
           </div>
-          <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 backdrop-blur-md">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
-                  activeTab === tab
-                    ? "bg-[#FE9A00] text-white shadow-[0_0_20px_rgba(254,154,0,0.3)]"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/5"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
+          <Reveal delay={140}>
+            <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 backdrop-blur-md">
+              {tabs.map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
+                    activeTab === tab
+                      ? "bg-[#FE9A00] text-white shadow-[0_0_20px_rgba(254,154,0,0.3)]"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/5"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6 min-h-[400px] items-start">
           {filteredSkills.map((skill, index) => (
-            <div
-              key={skill.name}
-              className={`group relative aspect-square rounded-2xl bg-slate-50 dark:bg-[#0A0A0A] border border-slate-200 dark:border-white/5 p-6 flex flex-col items-center justify-center gap-4 transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-2xl z-10 overflow-hidden ${skill.border}`}
-              style={{
-                animation: `fadeIn 0.5s ease-out ${index * 0.05}s both`,
-              }}
-            >
+            <Reveal key={`${activeTab}-${skill.name}`} delay={index * 55}>
               <div
-                className={`absolute inset-0 transition-opacity duration-500 opacity-0 ${skill.bg} pointer-events-none`}
-              ></div>
-
-              <div
-                className="text-5xl lg:text-6xl transition-all duration-500 transform group-hover:scale-110 drop-shadow-lg dark:hidden"
-                style={{ color: skill.color }}
+                className={`group relative aspect-square rounded-2xl bg-slate-50 dark:bg-[#0A0A0A] border border-slate-200 dark:border-white/5 p-6 flex flex-col items-center justify-center gap-4 transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-2xl z-10 overflow-hidden ${skill.border}`}
               >
-                {skill.icon}
+                <div
+                  className={`absolute inset-0 transition-opacity duration-500 opacity-0 ${skill.bg} pointer-events-none`}
+                ></div>
+
+                <div
+                  className="text-5xl lg:text-6xl transition-all duration-500 transform group-hover:scale-110 drop-shadow-lg dark:hidden"
+                  style={{ color: skill.color }}
+                >
+                  {skill.icon}
+                </div>
+
+                <div
+                  className="text-5xl lg:text-6xl transition-all duration-500 transform group-hover:scale-110 drop-shadow-lg hidden dark:block"
+                  style={{ color: skill.darkColor || skill.color }}
+                >
+                  {skill.icon}
+                </div>
+
+                <span className="text-slate-700 dark:text-slate-300 font-medium text-sm tracking-wide transition-colors duration-300 group-hover:text-slate-900 dark:group-hover:text-white mt-2">
+                  {skill.name}
+                </span>
+
+                <div
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] transition-all duration-500 group-hover:w-full"
+                  style={{
+                    backgroundColor: skill.color,
+                    boxShadow: `0 -2px 10px ${skill.color}`,
+                  }}
+                ></div>
               </div>
-
-              <div
-                className="text-5xl lg:text-6xl transition-all duration-500 transform group-hover:scale-110 drop-shadow-lg hidden dark:block"
-                style={{ color: skill.darkColor || skill.color }}
-              >
-                {skill.icon}
-              </div>
-
-              <span className="text-slate-700 dark:text-slate-300 font-medium text-sm tracking-wide transition-colors duration-300 group-hover:text-slate-900 dark:group-hover:text-white mt-2">
-                {skill.name}
-              </span>
-
-              <div
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] transition-all duration-500 group-hover:w-full"
-                style={{
-                  backgroundColor: skill.color,
-                  boxShadow: `0 -2px 10px ${skill.color}`,
-                }}
-              ></div>
-            </div>
+            </Reveal>
           ))}
         </div>
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-          @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-          }
-        `,
-          }}
-        />
       </Container>
     </section>
   );

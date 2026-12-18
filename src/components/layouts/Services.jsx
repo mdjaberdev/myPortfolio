@@ -3,6 +3,7 @@ import Container from "../common/Container";
 import { FaPaintBrush } from "react-icons/fa";
 import { FaBolt, FaBug, FaCode, FaGitAlt, FaArrowRight } from "react-icons/fa6";
 import { MdDevices } from "react-icons/md";
+import Reveal from "../common/Reveal";
 
 const Services = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -51,41 +52,47 @@ const Services = () => {
       <Container className="mx-auto w-full max-w-[1300px] px-6 lg:px-10 relative z-10">
         <div className="flex flex-col lg:flex-row gap-20 items-start">
           <div className="lg:w-2/5 lg:sticky lg:top-40 flex flex-col items-start relative z-20">
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.05] backdrop-blur-md mb-8">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FE9A00] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FE9A00]"></span>
-              </span>
-              <span className="text-slate-700 dark:text-slate-300 text-xs font-semibold tracking-[0.2em] uppercase">
-                Expertise
-              </span>
-            </div>
+            <Reveal>
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.05] backdrop-blur-md mb-8">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FE9A00] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FE9A00]"></span>
+                </span>
+                <span className="text-slate-700 dark:text-slate-300 text-xs font-semibold tracking-[0.2em] uppercase">
+                  Expertise
+                </span>
+              </div>
+            </Reveal>
 
-            <h3 className="text-5xl lg:text-7xl font-extrabold tracking-tighter leading-[1.05] mb-8 bg-clip-text text-transparent bg-gradient-to-br from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-slate-200 dark:to-slate-600">
-              Transforming <br /> ideas into <br />{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FE9A00] to-orange-400">
-                reality.
-              </span>
-            </h3>
+            <Reveal delay={80}>
+              <h3 className="text-5xl lg:text-7xl font-extrabold tracking-tighter leading-[1.05] mb-8 bg-clip-text text-transparent bg-gradient-to-br from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-slate-200 dark:to-slate-600">
+                Transforming <br /> ideas into <br />{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FE9A00] to-orange-400">
+                  reality.
+                </span>
+              </h3>
+            </Reveal>
 
-            <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-md font-light">
-              I specialize in crafting immersive, high-performance web
-              experiences. From pixel-perfect UI to seamless interactions, I
-              bring digital visions to life.
-            </p>
+            <Reveal delay={150}>
+              <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-md font-light">
+                I specialize in crafting immersive, high-performance web
+                experiences. From pixel-perfect UI to seamless interactions, I
+                bring digital visions to life.
+              </p>
+            </Reveal>
           </div>
           <div className="lg:w-3/5 w-full flex flex-col group/list relative z-20">
             {services.map((item, index) => {
               const isActive = activeIndex === index;
 
               return (
-                <div
-                  key={index}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className={`group relative cursor-pointer border-b border-slate-200 dark:border-white/[0.05] py-8 lg:py-10 transition-all duration-700 ease-out overflow-hidden
+                <Reveal key={index} delay={index * 60}>
+                  <div
+                    onMouseEnter={() => setActiveIndex(index)}
+                    className={`group relative cursor-pointer border-b border-slate-200 dark:border-white/[0.05] py-8 lg:py-10 transition-all duration-700 ease-out overflow-hidden
                     ${isActive ? "opacity-100" : "opacity-40 hover:opacity-70 group-hover/list:opacity-30"}
                   `}
-                >
+                  >
                   <div
                     className={`absolute left-0 top-0 w-[2px] bg-gradient-to-b from-[#FE9A00] to-orange-400 transition-all duration-500 ease-out shadow-[0_0_15px_#FE9A00]
                     ${isActive ? "h-full opacity-100" : "h-0 opacity-0"}
@@ -132,6 +139,7 @@ const Services = () => {
                     </div>
                   </div>
                 </div>
+                </Reveal>
               );
             })}
           </div>
